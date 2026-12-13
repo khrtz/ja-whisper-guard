@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.coverage
+coverage*.json
+htmlcov/
+.env
+# models converted locally (README "kotoba-whisper as CTranslate2")
+models/
+# evaluation audio and outputs (rebuilt by eval/make_clips.py, make_mix.py, run_eval.py)
+eval/data/
+eval/out/
+*.log

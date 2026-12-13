@@ -1,0 +1,59 @@
+[project]
+name = "ja-whisper-guard"
+version = "0.1.0"
+description = "Post-processing for Japanese Whisper output: hallucination filters, windowed-reset Silero VAD, hybrid two-pass decoding, word timing correction, bunsetsu line splitting and name candidates."
+readme = "README.en.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "khrtz" }]
+requires-python = ">=3.10"
+keywords = ["whisper", "faster-whisper", "japanese", "asr", "hallucination", "vad", "silero-vad", "subtitles"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Natural Language :: Japanese",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Typing :: Typed",
+]
+dependencies = ["numpy>=1.23"]
+
+[project.optional-dependencies]
+# SudachiPy: bunsetsu-like word grouping, line splitting, name/place candidates
+ja = ["sudachipy>=0.6.8", "sudachidict-core>=20240716"]
+# faster-whisper engines (large-v3 int8/fp16, a converted kotoba-whisper CTranslate2 model)
+whisper = ["faster-whisper>=1.0", "soundfile>=0.12"]
+# transformers engine for kotoba-whisper-v2.0
+transformers = ["transformers>=5,<6", "torch>=2.1", "soundfile>=0.12"]
+# windowed-reset Silero VAD
+vad = ["silero-vad>=6.0", "torch>=2.1"]
+# HTTP server (POST /transcribe)
+server = ["fastapi>=0.110", "uvicorn>=0.27", "soundfile>=0.12"]
+all = ["ja-whisper-guard[ja,whisper,vad,server]"]
+
+[project.scripts]
+ja-whisper-guard-server = "ja_whisper_guard.server:main"
+
+[project.urls]
+Repository = "https://github.com/khrtz/ja-whisper-guard"
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.27", "soundfile>=0.12", "fastapi>=0.110", "sudachipy>=0.6.8", "sudachidict-core>=20240716"]
+figures = ["matplotlib>=3.7"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ja_whisper_guard"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["eval/data", "eval/out", "models", "docs/images"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["model: uses a real Whisper model and a GPU (run with `pytest -m model`)"]
+addopts = "-m \"not model\""
