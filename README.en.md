@@ -298,5 +298,4 @@ MIT ([LICENSE](LICENSE)). No model weights are included (they are downloaded fro
 | Noto Sans CJK JP | SIL OFL 1.1 | figures only (not included) |
 
 The TTS used for the evaluation and its voices are not included. The evaluation voices were created from text
-descriptions and do not copy any real person's voice. If you evaluate with a TTS that imitates a reference voice, use
-only voices you have the speaker's permission for.
+descriptions and do not copy any real person's voice.
